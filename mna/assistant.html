@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudSail 增长助手</title>
+<style>
+  :root{
+    --ink:#0f1620;--sub:#5d6b7c;--line:#e4e9ef;--bg:#f6f8fa;--card:#fff;
+    --accent:#0e5a8a;--accent2:#1679b8;--ok:#1f7a52;--warn:#b0632a;--bad:#b03a3a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;
+       -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+  .shell{width:100%;max-width:760px}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .logo{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+        display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700}
+  .brand .n{font-size:14.5px;font-weight:600;letter-spacing:.02em}
+  .brand .t{font-size:11.5px;color:var(--sub);margin-left:auto;letter-spacing:.06em}
+
+  .win{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+       box-shadow:0 8px 28px rgba(15,22,32,.06)}
+  .head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(31,122,82,.12)}
+  .head b{font-size:13.5px;font-weight:600}
+  .head span{font-size:11.5px;color:var(--sub);margin-left:auto}
+
+  .body{padding:20px;height:min(58vh,470px);overflow-y:auto;display:flex;flex-direction:column;gap:14px;
+        background:linear-gradient(#fbfcfd,#fff)}
+  .msg{max-width:86%;font-size:13.5px;line-height:1.85;padding:12px 15px;border-radius:10px;white-space:pre-wrap}
+  .bot{background:#f2f6f9;border:1px solid #e6edf3;color:#22303f;align-self:flex-start;border-top-left-radius:3px}
+  .me{background:var(--accent);color:#fff;align-self:flex-end;border-top-right-radius:3px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:92%}
+  .chip{border:1px solid #cfdde8;background:#fff;color:var(--accent);font-size:12.5px;padding:7px 13px;
+        border-radius:16px;cursor:pointer;transition:.15s;font-family:inherit}
+  .chip:hover{background:#eef6fb;border-color:var(--accent2)}
+
+  .foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:10px;background:#fff}
+  .foot input{flex:1;border:1px solid var(--line);border-radius:7px;padding:11px 13px;font-size:13.5px;
+              font-family:inherit;outline:none;color:var(--ink)}
+  .foot input:focus{border-color:var(--accent2)}
+  .foot button{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:0 20px;font-size:13.5px;
+               cursor:pointer;font-family:inherit;font-weight:500}
+  .foot button:hover{background:var(--accent2)}
+
+  /* 诊断卡 */
+  .diag{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px 17px;align-self:stretch}
+  .diag h4{font-size:13px;margin-bottom:4px}
+  .diag p{font-size:12px;color:var(--sub);margin-bottom:13px;line-height:1.7}
+  .q{margin-bottom:13px}
+  .q .qt{font-size:12.5px;margin-bottom:7px;color:#2d3b4b}
+  .opts{display:flex;flex-wrap:wrap;gap:7px}
+  .opt{border:1px solid #d8e2ea;background:#fbfcfd;font-size:12px;padding:6px 11px;border-radius:14px;
+       cursor:pointer;font-family:inherit;color:#33475b}
+  .opt.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .score{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px}
+  .score b{font-size:34px;letter-spacing:-.02em}
+  .score span{font-size:12px;color:var(--sub)}
+  .lv{font-size:12px;padding:3px 9px;border-radius:3px;color:#fff;margin-left:6px}
+  .lv.g{background:var(--ok)}.lv.y{background:var(--warn)}.lv.r{background:var(--bad)}
+  .advice{font-size:12.5px;line-height:1.9;color:#3a4b5c;background:#f7fafc;border-left:2px solid var(--accent2);
+          padding:10px 13px;margin-top:10px;border-radius:0 4px 4px 0}
+  .advice li{margin-left:16px;margin-top:4px}
+  .actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:9px 15px;font-size:12.5px;
+       cursor:pointer;font-family:inherit}
+  .btn.ghost{background:#fff;color:var(--accent);border:1px solid #cfdde8}
+  .btn:hover{opacity:.9}
+  pre{white-space:pre-wrap;background:#f7fafc;border:1px solid var(--line);border-radius:6px;
+      padding:12px;font-size:12px;line-height:1.85;font-family:inherit;color:#2d3b4b;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="brand">
+    <div class="logo">CS</div>
+    <div class="n">CloudSail 增长助手</div>
+    <div class="t">出海生意增长 · 诊断与建议</div>
+  </div>
+
+  <div class="win">
+    <div class="head">
+      <div class="dot"></div>
+      <b>在线 · 随时可以问</b>
+      <span>不推销，先诊断</span>
+    </div>
+    <div class="body" id="body"></div>
+    <div class="foot">
+      <input id="input" placeholder="说说你的情况，比如：亚马逊美国站，家居，最近利润变薄" autocomplete="off">
+      <button id="send">发送</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var body = document.getElementById('body');
+  var input = document.getElementById('input');
+
+  /* ========== 知识库（规则驱动，后续可替换为真实模型调用） ========== */
+  var KB = [
+    { keys:['你好','在吗','hi','hello','有人'],
+      reply:'在的。我是 CloudSail 的增长助手。\n你可以直接说你的情况——做什么平台、什么品类、现在卡在哪，我先帮你判断问题值不值得花钱解决。' },
+    { keys:['多少钱','价格','收费','报价','费用'],
+      reply:'三档，按你需要做多少来分：\n\n· 诊断 ¥3,800／一次性：判断问题在哪，出一份能执行的清单\n· 托管 ¥4,800／月：持续帮你调优，每月一份复盘\n· 代运营 ¥12,000／月起：整店代管，含上架、广告、客服\n\n如果你还没确认问题在哪，先从诊断开始，不要一上来就签托管。' },
+    { keys:['诊断','体检','看看','怎么开始','流程'],
+      reply:'诊断分四步，大约 7 个工作日：\n\n1. 你导出近 90 天销售与广告报表发我（不用给账号密码）\n2. 我拆每个 SKU 的真实到手毛利，揪出亏损款\n3. 看库存周转，算出现金压在哪儿\n4. 出报告：发现了什么、建议做什么、怎么验证\n\n最后一步最重要——每条建议都写明「怎么证明它有效」。' },
+    { keys:['独立站','建站','官网','shopify','dto','dtc'],
+      reply:'独立站适合已经有稳定供应链、想做复购的人。\n\n判断标准很土但很准：如果你的产品在平台上必须靠买流量才卖得动，独立站大概率更贵，因为你要自己解决获客。\n\n反过来，如果你有老客、有品牌调性、或者卖的是高复购品，独立站值得做。' },
+    { keys:['亚马逊','amazon','fba','广告','acos'],
+      reply:'亚马逊最常见的问题不是卖不动，是「卖得越多亏得越多」。\n\n两个高发点：\n· 头程按体积重计费，成本被严重低估\n· 自动广告里长期没否词，预算被泛词吃掉\n\n这两个我都见过实际数字，一个收纳类目，单件实际亏了 4 块多，但后台显示是赚的。' },
+    { keys:['tiktok','抖音','短视频','直播'],
+      reply:'TikTok Shop 现在的机会在「内容供给」而不是「铺货」。\n\n如果你自己没有内容生产能力，这条路会非常贵——投流买量的成本已经上来了。\n建议先测一个品、一个小预算，跑通内容到成交的链路，再放大。' },
+    { keys:['temu','半托管','全托管'],
+      reply:'Temu 的账要单独算。\n\n它的逻辑是极致低价 + 平台掌握定价权。你要先算清楚：在你的成本结构下，能不能撑住那个价格带。\n\n很多工厂算完发现：出厂价能撑住，但加上包材、仓储、退货就亏。这个账必须提前算，不是上了再说。' },
+    { keys:['收款','合规','退税','外汇','冻结','账户'],
+      reply:'收款这块最容易出事，也最容易被忽略。\n\n三个高频问题：\n· 多账户架构没搭好，一个被冻牵连全部\n· 退税和外汇核销的时点对不上，账做不平\n· 收入来源与申报口径不一致，后续解释成本极高\n\n这块我不做方案推销，但可以帮你把问题列清楚，你去找专业的人办。' },
+    { keys:['工厂','供应链','起订量','账期','打样'],
+      reply:'工厂端最实际的三件事：起订量、账期、打样周期。\n\n新手常犯的错是一上来就谈价格。其实先谈「配合度」更值钱——愿意为你改包装、愿意小批量试单的工厂，比便宜 5 毛的更值得长期合作。\n\n我在义乌看厂看了很多年，这条经验一直成立。' },
+    { keys:['多久','周期','时间'],
+      reply:'诊断 7 个工作日。\n托管是月度节奏，每月初出复盘。\n代运营一般需要 2 周完成交接，之后按周同步。' },
+    { keys:['案例','效果','有谁','证明'],
+      reply:'说实话：我现在的公开案例还不多，这是我目前最缺的东西。\n\n我能给你看的是方法——比如一份脱敏的诊断报告样例，里面每个数字都能追溯到原始报表。\n你判断值不值得合作，看报告质量比看客户logo靠谱。' },
+    { keys:['不需要','不用了','谢谢','再见'],
+      reply:'好。有需要随时回来。\n如果你只是想先自己看看问题在哪，可以做一下这个快速诊断，两分钟，不收费。' }
+  ];
+
+  var FALLBACK = '这个问题我需要更具体一点的信息。\n\n你可以告诉我：\n· 你在做哪个平台（亚马逊 / TikTok / Temu / 独立站）\n· 什么品类\n· 现在最让你头疼的一件事\n\n或者直接点下面的「快速诊断」，两分钟出个初步判断。';
+
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function bot(text){
+    body.appendChild(el('div','msg bot',text));
+    body.scrollTop = body.scrollHeight;
+  }
+  function me(text){
+    body.appendChild(el('div','msg me',text));
+    body.scrollTop = body.scrollHeight;
+  }
+  function chips(list){
+    var wrap = el('div','chips');
+    list.forEach(function(t){
+      var b = el('button','chip',t);
+      b.onclick = function(){ handle(t); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function answer(text){
+    var t = text.toLowerCase();
+    var best = null, bestScore = 0;
+    KB.forEach(function(item){
+      var s = 0;
+      item.keys.forEach(function(k){ if(t.indexOf(k.toLowerCase()) > -1) s++; });
+      if(s > bestScore){ bestScore = s; best = item; }
+    });
+    return best ? best.reply : FALLBACK;
+  }
+
+  function handle(text){
+    text = String(text).trim();
+    if(!text) return;
+    me(text);
+    setTimeout(function(){
+      bot(answer(text));
+      if(/诊断|体检|看看|开始|不收费/.test(text) || text === '快速诊断'){
+        chips(['快速诊断','多少钱','怎么开始']);
+      }
+    }, 320);
+  }
+
+  /* ========== 快速诊断 ========== */
+  var DIAG = [
+    { q:'你做的主要平台', opts:['亚马逊','TikTok Shop','Temu','独立站','还没定'] },
+    { q:'近三个月，毛利率的变化', opts:['明显下降','基本持平','还在上升','不清楚具体数字'] },
+    { q:'库存周转（大概是多久卖完一批）', opts:['30 天以内','30–60 天','60–90 天','90 天以上'] },
+    { q:'广告花费里，你能说清哪部分有效吗', opts:['能，按词看','大概能','说不清','没投广告'] },
+    { q:'你现在最想解决的一件事', opts:['利润变薄','卖不动','现金压太多','想开新平台'] }
+  ];
+
+  function openDiag(){
+    var card = el('div','diag');
+    card.appendChild(el('h4',null,'快速诊断 · 约 2 分钟'));
+    card.appendChild(el('p',null,'五个问题，给你一个初步判断。不收费，也不用留联系方式。'));
+
+    var answers = new Array(DIAG.length).fill(null);
+    var qs = [];
+
+    DIAG.forEach(function(d, i){
+      var wrap = el('div','q');
+      wrap.appendChild(el('div','qt', (i+1) + '. ' + d.q));
+      var opts = el('div','opts');
+      var btns = [];
+      d.opts.forEach(function(o, oi){
+        var b = el('button','opt',o);
+        b.onclick = function(){
+          answers[i] = { label:o, idx:oi };
+          btns.forEach(function(x){ x.classList.remove('sel'); });
+          b.classList.add('sel');
+        };
+        btns.push(b);
+        opts.appendChild(b);
+      });
+      wrap.appendChild(opts);
+      card.appendChild(wrap);
+      qs.push(wrap);
+    });
+
+    var act = el('div','actions');
+    var go = el('button','btn','生成诊断');
+    go.onclick = function(){
+      var missing = answers.findIndex(function(a){ return a === null; });
+      if(missing > -1){ alert('还有第 ' + (missing+1) + ' 题没有选'); return; }
+      showResult(card, answers);
+    };
+    act.appendChild(go);
+    card.appendChild(act);
+
+    body.appendChild(card);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function showResult(card, answers){
+    var score = 100;
+    var findings = [];
+
+    // 平台
+    if(answers[0].label === '还没定'){ score -= 12; findings.push('还没确定主平台：这不是问题，但意味着选品比运营更重要，先把「卖什么」定下来。'); }
+    if(answers[0].label === 'Temu'){ score -= 8; findings.push('Temu 的定价权在平台手上，先算清成本能不能撑住那个价格带，再谈放量。'); }
+
+    // 毛利
+    if(answers[1].idx === 0){ score -= 25; findings.push('毛利明显下降：优先查头程与广告，这两项最容易在不知不觉中吃掉利润，而且后台不一定显示。'); }
+    else if(answers[1].idx === 3){ score -= 20; findings.push('不清楚真实毛利：这是最该先补的一块。按到手价逐 SKU 重算，通常能发现几款在亏钱卖。'); }
+    else if(answers[1].idx === 1){ score -= 10; }
+
+    // 周转
+    if(answers[2].idx === 3){ score -= 22; findings.push('库存周转超过 90 天：占用的是你的现金。先清最占钱的三款，回笼的钱比省下来的更值钱。'); }
+    else if(answers[2].idx === 2){ score -= 12; findings.push('周转 60–90 天：已经开始压现金，建议现在就把滞销款标出来。'); }
+    else if(answers[2].idx === 1){ score -= 6; }
+
+    // 广告
+    if(answers[3].idx === 2){ score -= 18; findings.push('广告说不清哪部分有效：通常有 20–30% 的预算花在低转化词上，这是最容易止血的地方。'); }
+    else if(answers[3].idx === 1){ score -= 8; }
+
+    // 诉求
+    if(answers[4].idx === 2){ score -= 5; findings.push('你的核心矛盾是现金，不是增长。这时候扩张会很危险，先把库存和无效花费收回来。'); }
+    if(answers[4].idx === 3){ score -= 8; findings.push('想开新平台：先把现有平台的毛利做正，否则只是把亏损复制到第二个平台。'); }
+
+    score = Math.max(20, Math.min(96, score));
+    var lv = score >= 75 ? {t:'结构健康', c:'g'} : (score >= 50 ? {t:'有可优化空间', c:'y'} : {t:'需要优先止血', c:'r'});
+
+    var res = el('div','diag');
+    res.appendChild(el('h4',null,'诊断结果'));
+    var sc = el('div','score');
+    var b = el('b',null,String(score));
+    sc.appendChild(b);
+    sc.appendChild(el('span',null,'/ 100 分'));
+    var lvEl = el('span','lv '+lv.c,lv.t);
+    sc.appendChild(lvEl);
+    res.appendChild(sc);
+
+    var adv = el('div','advice');
+    adv.appendChild(el('div',null,'初步判断：'));
+    var ul = el('ul');
+    findings.slice(0,4).forEach(function(f){
+      var li = el('li',null,f);
+      ul.appendChild(li);
+    });
+    adv.appendChild(ul);
+    res.appendChild(adv);
+
+    var note = el('div','advice');
+    note.style.borderLeftColor = '#b0632a';
+    note.textContent = '这是基于你五个回答的粗略判断，不能替代真实的数据诊断。具体结论要看你的报表。';
+    res.appendChild(note);
+
+    var act = el('div','actions');
+    var b1 = el('button','btn','留个联系方式，我看你的报表');
+    var b2 = el('button','btn ghost','重新诊断');
+    b1.onclick = function(){ showLead(res, answers, score); };
+    b2.onclick = function(){ res.remove(); openDiag(); };
+    act.appendChild(b1); act.appendChild(b2);
+    res.appendChild(act);
+
+    card.replaceWith(res);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function showLead(node, answers, score){
+    var box = el('div','diag');
+    box.appendChild(el('h4',null,'留个联系方式'));
+    box.appendChild(el('p',null,'我会在 24 小时内联系你，先看报表再谈合作。不需要账号密码。'));
+
+    var f1 = el('div','q');
+    f1.appendChild(el('div','qt','怎么称呼你'));
+    var i1 = document.createElement('input');
+    i1.placeholder = '姓名或花名';
+    i1.style.cssText = 'width:100%;border:1px solid #d8e2ea;border-radius:6px;padding:9px 11px;font-size:12.5px;font-family:inherit;outline:none';
+    f1.appendChild(i1);
+    box.appendChild(f1);
+
+    var f2 = el('div','q');
+    f2.appendChild(el('div','qt','微信或手机'));
+    var i2 = document.createElement('input');
+    i2.placeholder = '方便联系的方式';
+    i2.style.cssText = i1.style.cssText;
+    f2.appendChild(i2);
+    box.appendChild(f2);
+
+    var act = el('div','actions');
+    var go = el('button','btn','生成我的情况摘要');
+    go.onclick = function(){
+      var n = i1.value.trim(), c = i2.value.trim();
+      if(!n || !c){ alert('姓名和联系方式都填一下'); return; }
+      var lines = [
+        '【CloudSail 快速诊断】',
+        '称呼：' + n,
+        '联系：' + c,
+        '平台：' + answers[0].label,
+        '毛利率：' + answers[1].label,
+        '库存周转：' + answers[2].label,
+        '广告有效性：' + answers[3].label,
+        '核心诉求：' + answers[4].label,
+        '自评得分：' + score + ' / 100'
+      ];
+      var pre = el('pre',null,lines.join('\n'));
+      var tip = el('p',null,'');
+      tip.style.cssText = 'font-size:11.5px;color:#5d6b7c;margin-top:8px';
+      tip.textContent = '复制上面这段发给 CloudSail 即可，不需要重复描述情况。';
+      box.appendChild(pre);
+      box.appendChild(tip);
+      var cp = el('button','btn','复制');
+      cp.onclick = function(){
+        navigator.clipboard.writeText(lines.join('\n')).then(function(){
+          cp.textContent = '已复制';
+          setTimeout(function(){ cp.textContent = '复制'; }, 1600);
+        }, function(){
+          alert('请手动长按复制');
+        });
+      };
+      act.appendChild(cp);
+      go.remove();
+    };
+    act.appendChild(go);
+    box.appendChild(act);
+
+    node.replaceWith(box);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  /* ========== 启动 ========== */
+  bot('你好，我是 CloudSail 的增长助手。\n\n我不推销，先帮你判断问题值不值得花钱解决。\n你可以直接说你的情况，也可以点下面开始。');
+  chips(['快速诊断','你们收费多少','亚马逊利润变薄怎么办','独立站值不值得做','怎么开始']);
+
+  document.getElementById('send').onclick = function(){
+    var v = input.value;
+    input.value = '';
+    if(v.trim() === '快速诊断'){ me(v); setTimeout(openDiag, 260); return; }
+    handle(v);
+  };
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      var v = input.value;
+      input.value = '';
+      if(v.trim() === '快速诊断'){ me(v); setTimeout(openDiag, 260); return; }
+      handle(v);
+    }
+  });
+
+  var origChips = chips;
+  chips = function(list){
+    if(list.indexOf('快速诊断') > -1){
+      var wrap = el('div','chips');
+      list.forEach(function(t){
+        var b = el('button','chip',t);
+        b.onclick = function(){
+          me(t);
+          if(t === '快速诊断'){ setTimeout(openDiag, 240); }
+          else { setTimeout(function(){ bot(answer(t)); }, 260); }
+        };
+        wrap.appendChild(b);
+      });
+      body.appendChild(wrap);
+      body.scrollTop = body.scrollHeight;
+      return;
+    }
+    origChips(list);
+  };
+  // 重新渲染初始 chips 以应用新行为
+  body.innerHTML = '';
+  bot('你好，我是 CloudSail 的增长助手。\n\n我不推销，先帮你判断问题值不值得花钱解决。\n你可以直接说你的情况，也可以点下面开始。');
+  chips(['快速诊断','你们收费多少','亚马逊利润变薄怎么办','独立站值不值得做','怎么开始']);
+})();
+</script>
+</body>
+</html>
