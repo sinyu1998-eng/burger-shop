@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11.28 闭门晚宴 · 报名</title>
+<style>
+  :root{--bg:#0f1114;--ink:#f4efe6;--gold:#d6b680;--dim:rgba(244,239,230,.56);--line:rgba(214,182,128,.24)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:
+        radial-gradient(900px 600px at 82% 0%, rgba(196,150,90,.20), transparent 60%),
+        linear-gradient(165deg,#12161b,#0b0d10 60%,#141a20);
+       min-height:100vh;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+       -webkit-font-smoothing:antialiased;padding:48px 20px 80px}
+  .card{max-width:560px;margin:0 auto;border:1px solid var(--line);padding:40px 34px;background:rgba(255,255,255,.018)}
+  .brand{font-size:10.5px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+  h1{font-family:"Songti SC",serif;font-size:29px;font-weight:400;line-height:1.42;margin:18px 0 10px}
+  .meta{font-size:12.5px;color:var(--dim);line-height:2;letter-spacing:.02em}
+  .meta b{color:var(--ink);font-weight:500}
+  .rule{height:1px;background:var(--line);margin:26px 0 24px}
+  label{display:block;font-size:11px;letter-spacing:.16em;color:var(--dim);margin:18px 0 8px}
+  label i{color:var(--gold);font-style:normal}
+  input,select,textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(214,182,128,.22);
+        color:var(--ink);padding:12px 13px;font-size:14px;font-family:inherit;outline:none;border-radius:2px}
+  input:focus,select:focus,textarea:focus{border-color:rgba(214,182,128,.62)}
+  textarea{resize:vertical;min-height:76px;line-height:1.7}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+        background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  button{width:100%;margin-top:28px;padding:15px;background:var(--gold);color:#141a20;border:0;
+        font-size:14px;letter-spacing:.18em;font-weight:600;cursor:pointer;font-family:inherit;border-radius:2px}
+  button:hover{background:#e2c48f}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--ink);margin-top:10px}
+  .ghost:hover{background:rgba(255,255,255,.04)}
+  .hint{font-size:11.5px;color:var(--dim);margin-top:14px;line-height:1.9}
+  .err{color:#e08a75;font-size:12px;margin-top:8px;display:none}
+  .hidden{display:none}
+  .done{text-align:center;padding:20px 0}
+  .done .ok{font-size:34px;color:var(--gold)}
+  .done h2{font-family:"Songti SC",serif;font-size:22px;font-weight:400;margin:14px 0 8px}
+  .done p{font-size:13px;color:var(--dim);line-height:1.9}
+  pre{text-align:left;white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);
+      padding:16px;font-size:12.5px;line-height:1.9;margin:18px 0;font-family:inherit;color:rgba(244,239,230,.86)}
+  .foot{max-width:560px;margin:20px auto 0;text-align:center;font-size:11px;color:rgba(244,239,230,.32);letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div id="form-wrap">
+    <div class="brand">Marguerite &amp; Asbury</div>
+    <h1>11.28 闭门晚宴<br>报名登记</h1>
+    <div class="meta">
+      <b>11.28 周六 18:30</b> · 义乌思达大厦 29 楼<br>
+      ¥199 / 位 · 限 24 席 · 含晚宴与特调
+    </div>
+    <div class="rule"></div>
+
+    <label>姓名 / 怎么称呼 <i>*</i></label>
+    <input id="name" placeholder="例如：王磊">
+
+    <div class="row">
+      <div>
+        <label>微信 / 手机 <i>*</i></label>
+        <input id="contact" placeholder="微信号或手机号">
+      </div>
+      <div>
+        <label>同行人数</label>
+        <select id="guests">
+          <option value="1">就我自己</option>
+          <option value="2">带一位朋友</option>
+        </select>
+      </div>
+    </div>
+
+    <label>公司 / 行业 <i>*</i></label>
+    <input id="company" placeholder="例如：义乌XX家居，做亚马逊美国站">
+
+    <div class="row">
+      <div>
+        <label>主要平台</label>
+        <select id="platform">
+          <option>亚马逊</option>
+          <option>TikTok Shop</option>
+          <option>Temu</option>
+          <option>独立站</option>
+          <option>1688 / 国内电商</option>
+          <option>工厂端 / 供应链</option>
+          <option>服务商（物流、支付等）</option>
+          <option>其他 / 还没开始</option>
+        </select>
+      </div>
+      <div>
+        <label>年营业额（选填）</label>
+        <select id="scale">
+          <option value="不透露">不透露</option>
+          <option value="100万以下">100 万以下</option>
+          <option value="100-500万">100–500 万</option>
+          <option value="500-2000万">500–2000 万</option>
+          <option value="2000万以上">2000 万以上</option>
+        </select>
+      </div>
+    </div>
+
+    <label>你最想在这场聊清楚的一个问题</label>
+    <textarea id="topic" placeholder="例如：独立站投了 20 万没起量，该不该继续"></textarea>
+
+    <label>忌口 / 其他说明</label>
+    <input id="note" placeholder="选填">
+
+    <div class="err" id="err">请把带 * 的项填完</div>
+    <button id="submit">提 交 报 名</button>
+    <p class="hint">
+      提交后报名信息会直接发送到主办方邮箱；若网络异常，仍可复制信息手动发送。
+      我们按审核制安排席位，确认后收 50 元定金锁位，现场抵餐费。
+    </p>
+  </div>
+
+  <div id="done-wrap" class="hidden">
+    <div class="done">
+      <div class="ok" id="done-icon">✓</div>
+      <h2 id="done-title">报名已发送</h2>
+      <p id="done-text">报名信息已发送到主办方邮箱，我确认后给你留位。</p>
+    </div>
+    <pre id="summary"></pre>
+    <button id="copy">复 制 报 名 信 息</button>
+    <button id="edit" class="ghost">返回修改</button>
+  </div>
+</div>
+
+<div class="foot">YIWU ROOF LOUNGE · 思达大厦 29F</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var copyBtn = $('copy');
+  var submitBtn = $('submit');
+  var ENDPOINT = 'https://formsubmit.co/ajax/sinyu1998@gmail.com';
+
+  function showDone(sent){
+    $('done-icon').textContent = sent ? '✓' : '!';
+    $('done-title').textContent = sent ? '报名已发送' : '信息已生成，尚未发送';
+    $('done-text').textContent = sent
+      ? '报名信息已发送到主办方邮箱，我确认后给你留位。'
+      : '网络提交未完成，请复制下面这段，通过微信发给我。';
+    $('form-wrap').classList.add('hidden');
+    $('done-wrap').classList.remove('hidden');
+    window.scrollTo(0,0);
+  }
+
+  submitBtn.addEventListener('click', async function(){
+    var name = $('name').value.trim();
+    var contact = $('contact').value.trim();
+    var company = $('company').value.trim();
+    if(!name || !contact || !company){
+      $('err').style.display = 'block';
+      return;
+    }
+    $('err').style.display = 'none';
+
+    var guests = $('guests').value;
+    var platform = $('platform').value;
+    var scale = $('scale').value;
+    var topic = $('topic').value.trim() || '（未填）';
+    var note = $('note').value.trim();
+    var lines = [
+      '【11.28 闭门晚宴 · 报名】',
+      '称呼：' + name,
+      '微信/手机：' + contact,
+      '公司行业：' + company,
+      '主要平台：' + platform,
+      '年营业额：' + scale,
+      '同行人数：' + guests + ' 位',
+      '想聊的问题：' + topic
+    ];
+    if(note) lines.push('其他：' + note);
+    lines.push('费用：¥' + (199 * parseInt(guests,10)) + '（含晚宴）');
+    $('summary').textContent = lines.join('\n');
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '正 在 提 交…';
+    try {
+      var response = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({
+          event: '11.28 闭门晚宴',
+          name: name,
+          contact: contact,
+          company: company,
+          platform: platform,
+          scale: scale,
+          guests: guests,
+          topic: topic,
+          note: note || '（未填）',
+          source: 'mna-signup-page',
+          _subject: '11.28 闭门晚宴报名：' + name,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      var result = await response.json().catch(function(){ return {}; });
+      if(!response.ok || !(result.success === true || result.success === 'true')){
+        throw new Error('submit failed');
+      }
+      showDone(true);
+    } catch(e) {
+      showDone(false);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '提 交 报 名';
+    }
+  });
+
+  copyBtn.addEventListener('click', function(){
+    var text = $('summary').textContent;
+    var done = function(){
+      copyBtn.textContent = '已 复 制';
+      setTimeout(function(){ copyBtn.textContent = '复 制 报 名 信 息'; }, 1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  });
+
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch(e) { alert('请手动长按复制'); }
+    document.body.removeChild(ta);
+  }
+
+  $('edit').addEventListener('click', function(){
+    $('done-wrap').classList.add('hidden');
+    $('form-wrap').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
