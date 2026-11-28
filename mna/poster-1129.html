@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page{size:2160px 2880px;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:2160px;height:2880px;background:#0f1114;color:#f4efe6;overflow:hidden;
+       font-family:"PingFang SC","Helvetica Neue",sans-serif;position:relative}
+  .bg{position:absolute;inset:0;
+      background:
+        radial-gradient(1100px 760px at 76% 8%, rgba(196,150,90,.30), transparent 62%),
+        radial-gradient(900px 900px at 8% 92%, rgba(70,90,120,.26), transparent 66%),
+        linear-gradient(158deg,#12161b 0%,#0b0d10 52%,#141a20 100%)}
+  .grain{position:absolute;inset:0;opacity:.05;
+      background-image:radial-gradient(#fff .8px,transparent .8px);background-size:5px 5px}
+  .frame{position:absolute;inset:78px;border:1.5px solid rgba(214,182,128,.34)}
+  .wrap{position:relative;height:100%;padding:172px 168px 150px;display:flex;flex-direction:column}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .brand{font-size:27px;letter-spacing:.52em;color:#d6b680;text-transform:uppercase}
+  .tag{font-size:24px;letter-spacing:.3em;color:rgba(244,239,230,.5);text-align:right;line-height:1.9}
+
+  .eyebrow{margin-top:196px;font-size:26px;letter-spacing:.44em;color:#d6b680}
+  h1{font-family:"Songti SC","STSong",serif;font-size:152px;line-height:1.16;font-weight:400;
+     letter-spacing:.02em;margin-top:44px}
+  h1 em{font-style:normal;color:#d6b680}
+  .rule{width:132px;height:2px;background:#d6b680;margin:80px 0 56px}
+  .lede{font-size:37px;line-height:1.95;color:rgba(244,239,230,.78);max-width:1420px}
+
+  .topics{margin-top:96px;display:flex;flex-direction:column;gap:40px}
+  .tp{display:flex;gap:34px;align-items:baseline}
+  .num{font-size:29px;color:#d6b680;letter-spacing:.1em;min-width:74px}
+  .tx{font-size:36px;line-height:1.6;color:rgba(244,239,230,.92)}
+
+  .quote{margin-top:120px;padding-left:46px;border-left:2px solid rgba(214,182,128,.42);max-width:1340px}
+  .quote p{font-family:"Songti SC","STSong",serif;font-size:46px;line-height:1.85;color:rgba(244,239,230,.60)}
+  .quote span{display:block;margin-top:26px;font-size:29px;letter-spacing:.06em;color:rgba(244,239,230,.38)}
+
+  .bottom{margin-top:auto}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:56px;
+        padding-top:66px;border-top:1px solid rgba(214,182,128,.30)}
+  .k{font-size:22px;letter-spacing:.28em;color:rgba(244,239,230,.42);margin-bottom:20px}
+  .v{font-size:40px;line-height:1.5}
+  .v small{display:block;font-size:26px;color:rgba(244,239,230,.56);margin-top:12px;letter-spacing:.04em}
+  .price{font-family:"Songti SC",serif;font-size:96px;color:#d6b680;line-height:1}
+  .price span{font-size:30px;color:rgba(244,239,230,.55);letter-spacing:.1em}
+  .note{margin-top:60px;font-size:25px;letter-spacing:.16em;color:rgba(244,239,230,.44)}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div><div class="frame"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">Marguerite &amp; Asbury</div>
+    <div class="tag">YIWU ROOF LOUNGE<br>思达大厦 29F</div>
+  </div>
+
+  <div class="eyebrow">闭 门 晚 宴 · 第 二 场</div>
+  <h1>把货，卖到<br>世界的<em>另一端</em></h1>
+  <div class="rule"></div>
+  <div class="lede">
+    一群真在做外贸与跨境电商的人，坐下来吃顿饭，
+    把各自的账本摊开聊。不请讲师，不卖课程，不做路演。
+  </div>
+
+  <div class="topics">
+    <div class="tp"><div class="num">01</div><div class="tx">平台流量见底，独立站还值不值得做</div></div>
+    <div class="tp"><div class="num">02</div><div class="tx">工厂直出与贸易商，谁更能活到明年</div></div>
+    <div class="tp"><div class="num">03</div><div class="tx">跨境收款与合规，你踩过哪些坑</div></div>
+  </div>
+
+  <div class="quote">
+    <p>「这些事在群里问，得到的全是广告。」</p>
+    <span>所以这一晚，我们把门关起来，只请真在做的人。</span>
+  </div>
+
+  <div class="bottom">
+    <div class="grid">
+      <div>
+        <div class="k">时 间</div>
+        <div class="v">11.29 周日<small>14:00 入席 · 20:30 散场</small></div>
+      </div>
+      <div>
+        <div class="k">地 点</div>
+        <div class="v">思达大厦 29 楼<small>义乌 · 福田街道</small></div>
+      </div>
+      <div>
+        <div class="k">席 位</div>
+        <div class="price">¥199<span> / 位</span><small style="display:block;margin-top:16px;font-size:26px;color:rgba(244,239,230,.56)">限 24 席 · 审核制 · 含晚宴</small></div>
+      </div>
+    </div>
+    <div class="note">报 名 请 私 信 · 谢 绝 空 降 · 老 朋 友 可 带 一 位</div>
+  </div>
+</div>
+</body>
+</html>

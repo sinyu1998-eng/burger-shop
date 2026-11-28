@@ -1,0 +1,138 @@
+:root{
+  --paper:#f7f4ef;
+  --paper-2:#fffdfa;
+  --ink:#191713;
+  --muted:#6d675e;
+  --line:#e0d9cd;
+  --accent:#8a5a3b;
+  --accent-soft:#f0e6da;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  line-height:1.8;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.serif{font-family:Georgia,"Times New Roman","Songti SC","STSong",serif}
+
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,244,239,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.bar{
+  max-width:1060px;margin:0 auto;padding:16px 26px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand b{font-weight:600}
+nav{display:flex;gap:28px;font-size:13px}
+nav a{color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-bottom-color:var(--accent)}
+
+.page{max-width:1060px;margin:0 auto;padding:0 26px}
+
+/* hero */
+.hero{padding:96px 0 84px;border-bottom:1px solid var(--line)}
+.kicker{font-size:11.5px;letter-spacing:.34em;color:var(--accent);text-transform:uppercase}
+h1{
+  font-family:Georgia,"Times New Roman","Songti SC","STSong",serif;
+  font-weight:400;font-size:58px;line-height:1.22;letter-spacing:.01em;margin:22px 0 0;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{margin-top:26px;max-width:660px;font-size:16.5px;color:var(--muted)}
+.lede b{color:var(--ink);font-weight:500}
+
+/* three lines */
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:54px 0 72px;border-bottom:1px solid var(--line)}
+.line-card{
+  display:block;text-decoration:none;background:var(--paper-2);
+  border:1px solid var(--line);padding:28px 24px 26px;transition:.18s ease;
+}
+.line-card:hover{border-color:#bda58f;transform:translateY(-2px)}
+.line-card .idx{font-size:11px;letter-spacing:.24em;color:var(--accent)}
+.line-card h3{margin-top:14px;font-size:19px;font-weight:600;letter-spacing:.02em}
+.line-card p{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.85}
+.line-card .go{display:inline-block;margin-top:18px;font-size:12.5px;color:var(--accent);letter-spacing:.08em}
+
+/* generic sections */
+section.block{padding:76px 0;border-bottom:1px solid var(--line)}
+section.block:last-of-type{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:34px}
+.sec-head .no{font-size:11.5px;letter-spacing:.24em;color:var(--accent)}
+h2{font-family:Georgia,"Times New Roman","Songti SC","STSong",serif;font-weight:400;font-size:34px;line-height:1.35}
+.body-copy{max-width:700px;font-size:15.5px;color:#3d3831}
+.body-copy p+p{margin-top:18px}
+
+/* timeline */
+.timeline{border-left:1px solid var(--line);margin-left:6px}
+.tl-item{position:relative;padding:0 0 34px 30px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-4px;top:10px;width:7px;height:7px;
+  border-radius:50%;background:var(--accent);
+}
+.tl-item .when{font-size:11.5px;letter-spacing:.22em;color:var(--accent)}
+.tl-item h4{font-size:16.5px;font-weight:600;margin-top:6px}
+.tl-item p{font-size:14px;color:var(--muted);margin-top:6px;max-width:640px}
+
+/* backing cards */
+.backing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.backing div{background:var(--accent-soft);padding:24px 22px}
+.backing h4{font-size:15px;font-weight:600;margin-bottom:8px}
+.backing p{font-size:13px;color:#4c443b;line-height:1.85}
+
+/* project cards */
+.projects{display:grid;gap:18px}
+.proj{
+  background:var(--paper-2);border:1px solid var(--line);padding:30px 28px;
+}
+.proj .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tag{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--line);padding:3px 9px;color:var(--muted);
+}
+.proj h3{font-size:21px;font-weight:600;letter-spacing:.01em}
+.proj .role{font-size:12.5px;color:var(--accent);margin-top:6px;letter-spacing:.06em}
+.proj p{font-size:14.2px;color:#3d3831;margin-top:14px}
+.proj .stage{font-size:12.5px;color:var(--muted);margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+
+/* research items */
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.res{background:var(--paper-2);border:1px solid var(--line);padding:26px 24px}
+.res h4{font-size:16.5px;font-weight:600;line-height:1.6}
+.res .q{font-size:13px;color:var(--accent);margin-top:10px}
+.res p{font-size:13.8px;color:#3d3831;margin-top:10px}
+.res .method{font-size:12.5px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+
+.papers{list-style:none;margin-top:8px}
+.papers li{padding:18px 0;border-bottom:1px solid var(--line)}
+.papers li:last-child{border-bottom:0}
+.papers .t{font-size:15px;line-height:1.7}
+.papers .s{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+.note{
+  font-size:12.5px;color:var(--muted);background:#f2eee7;
+  border-left:2px solid var(--accent);padding:14px 18px;margin-top:26px;
+}
+
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-end;justify-content:space-between}
+.contact .big{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:30px;line-height:1.4}
+.contact a.mail{font-size:15px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+
+footer{border-top:1px solid var(--line);padding:34px 26px 54px}
+footer .inner{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.06em}
+
+@media(max-width:860px){
+  h1{font-size:40px}
+  .lines,.backing,.research-grid{grid-template-columns:1fr}
+  nav{gap:16px;font-size:12.5px}
+  .bar{padding:14px 20px}
+  .hero{padding:64px 0 56px}
+  section.block{padding:56px 0}
+  .contact{gap:20px}
+}

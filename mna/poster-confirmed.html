@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- ⚠️ 发出去之前必须把下面每一项数字改成真实的报名情况 -->
+<style>
+  @page{size:2160px 2880px;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:2160px;height:2880px;background:#0f1114;color:#f4efe6;overflow:hidden;
+       font-family:"PingFang SC","Helvetica Neue",sans-serif;position:relative}
+  .bg{position:absolute;inset:0;
+      background:
+        radial-gradient(1000px 700px at 78% 4%, rgba(196,150,90,.26), transparent 60%),
+        radial-gradient(820px 820px at 6% 96%, rgba(60,80,110,.26), transparent 64%),
+        linear-gradient(160deg,#12161b 0%,#0b0d10 54%,#151b21 100%)}
+  .grain{position:absolute;inset:0;opacity:.05;
+      background-image:radial-gradient(#fff .8px,transparent .8px);background-size:5px 5px}
+  .frame{position:absolute;inset:76px;border:1.5px solid rgba(214,182,128,.32)}
+  .wrap{position:relative;height:100%;padding:168px 164px 142px;display:flex;flex-direction:column}
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .brand{font-size:26px;letter-spacing:.5em;color:#d6b680;text-transform:uppercase}
+  .top .r{font-size:23px;letter-spacing:.28em;color:rgba(244,239,230,.46);text-align:right;line-height:1.9}
+
+  .kicker{margin-top:152px;font-size:25px;letter-spacing:.42em;color:#d6b680}
+  .count{display:flex;align-items:baseline;gap:34px;margin-top:42px}
+  .count .n{font-family:"Songti SC","STSong",serif;font-size:280px;line-height:.92;color:#f4efe6;letter-spacing:-.02em}
+  .count .of{font-size:52px;color:rgba(244,239,230,.40);letter-spacing:.06em}
+  .sub{margin-top:26px;font-size:33px;color:rgba(244,239,230,.62);letter-spacing:.04em}
+
+  .bar{margin-top:56px;height:3px;background:rgba(244,239,230,.12);position:relative}
+  .bar i{position:absolute;left:0;top:0;height:3px;background:#d6b680;width:58%}
+
+  .list{margin-top:96px;display:flex;flex-direction:column;gap:0}
+  .row{display:flex;justify-content:space-between;align-items:baseline;
+       padding:34px 0;border-bottom:1px solid rgba(214,182,128,.18)}
+  .row .l{font-size:41px;color:rgba(244,239,230,.90);letter-spacing:.02em}
+  .row .l em{font-style:normal;color:rgba(244,239,230,.38);font-size:30px;margin-left:18px;letter-spacing:.06em}
+  .row .c{font-size:38px;color:#d6b680;letter-spacing:.08em}
+
+  .note-line{margin-top:58px;padding-left:26px;border-left:2px solid rgba(214,182,128,.40);
+       font-size:31px;line-height:1.9;color:rgba(244,239,230,.52);letter-spacing:.02em}
+
+  .bottom{margin-top:auto}
+  .warn{padding:44px 0 0;border-top:1px solid rgba(214,182,128,.30)}
+  .warn .t{font-family:"Songti SC","STSong",serif;font-size:56px;line-height:1.45}
+  .warn .t b{color:#d6b680;font-weight:400}
+  .warn .d{margin-top:30px;font-size:29px;line-height:1.85;color:rgba(244,239,230,.56)}
+  .cta{margin-top:52px;display:flex;justify-content:space-between;align-items:flex-end}
+  .cta .p{font-size:38px;letter-spacing:.06em;color:rgba(244,239,230,.86)}
+  .cta .p small{display:block;font-size:25px;color:rgba(244,239,230,.40);margin-top:14px;letter-spacing:.12em}
+  .cta .u{font-size:26px;color:#d6b680;letter-spacing:.06em;text-align:right;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div><div class="frame"></div>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">Marguerite &amp; Asbury</div>
+    <div class="r">11.29 周日 14:00<br>思达大厦 29F</div>
+  </div>
+
+  <div class="kicker">席 位 更 新</div>
+  <div class="count">
+    <!-- ⚠️ 改这里：已确认人数 -->
+    <div class="n">14</div>
+    <div class="of">/ 24 席</div>
+  </div>
+  <div class="sub">已确认出席 · 审核制 · 剩 10 席</div>
+  <div class="bar"><i style="width:58%"></i></div>
+
+  <div class="list">
+    <!-- ⚠️ 改这里：按真实报名的行业与人数逐条改 -->
+    <div class="row"><div class="l">亚马逊 · 家居<em>US / EU</em></div><div class="c">3 位</div></div>
+    <div class="row"><div class="l">TikTok Shop · 服饰<em>美区</em></div><div class="c">3 位</div></div>
+    <div class="row"><div class="l">Temu · 3C 配件</div><div class="c">2 位</div></div>
+    <div class="row"><div class="l">独立站 · 美妆<em>DTC</em></div><div class="c">2 位</div></div>
+    <div class="row"><div class="l">工厂端 · 供应链</div><div class="c">2 位</div></div>
+    <div class="row"><div class="l">跨境物流 / 支付</div><div class="c">2 位</div></div>
+  </div>
+
+  <div class="note-line">
+    名单每新增五位更新一次。<br>
+    席位按审核顺序安排，同一行业不超过四位。
+  </div>
+
+  <div class="bottom">
+    <div class="warn">
+      <div class="t">不请讲师，不卖课，<br>只有<b>真在做的人</b>。</div>
+      <div class="d">三个议题：独立站还值不值 · 工厂直出与贸易商 · 收款与合规。<br>晚宴含餐与联名特调，按席位安排。</div>
+    </div>
+    <div class="cta">
+      <div class="p">¥199 / 位<small>含 晚 宴 与 特 调</small></div>
+      <div class="u">报名请私信<br>或填写报名表</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

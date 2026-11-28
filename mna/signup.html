@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>11.28 闭门晚宴 · 报名</title>
+<title>11.29 闭门晚宴 · 报名</title>
 <style>
   :root{--bg:#0f1114;--ink:#f4efe6;--gold:#d6b680;--dim:rgba(244,239,230,.56);--line:rgba(214,182,128,.24)}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -50,9 +50,9 @@
 <div class="card">
   <div id="form-wrap">
     <div class="brand">Marguerite &amp; Asbury</div>
-    <h1>11.28 闭门晚宴<br>报名登记</h1>
+    <h1>11.29 闭门晚宴<br>报名登记</h1>
     <div class="meta">
-      <b>11.28 周六 18:30</b> · 义乌思达大厦 29 楼<br>
+      <b>11.29 周日 14:00–20:30</b> · 义乌思达大厦 29 楼<br>
       ¥199 / 位 · 限 24 席 · 含晚宴与特调
     </div>
     <div class="rule"></div>
@@ -165,7 +165,7 @@
     var topic = $('topic').value.trim() || '（未填）';
     var note = $('note').value.trim();
     var lines = [
-      '【11.28 闭门晚宴 · 报名】',
+      '【11.29 闭门晚宴 · 报名】',
       '称呼：' + name,
       '微信/手机：' + contact,
       '公司行业：' + company,
@@ -185,7 +185,7 @@
         method: 'POST',
         headers: {'Content-Type':'application/json','Accept':'application/json'},
         body: JSON.stringify({
-          event: '11.28 闭门晚宴',
+          event: '11.29 闭门晚宴',
           name: name,
           contact: contact,
           company: company,
@@ -195,7 +195,7 @@
           topic: topic,
           note: note || '（未填）',
           source: 'mna-signup-page',
-          _subject: '11.28 闭门晚宴报名：' + name,
+          _subject: '11.29 闭门晚宴报名：' + name,
           _template: 'table',
           _captcha: 'false'
         })
