@@ -11,3 +11,6 @@ clips/
 
 # 外部导入的仓库压缩包等
 incoming/
+
+# 内部策略文档，不进入公开仓库
+internal/
