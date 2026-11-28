@@ -3,111 +3,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>黄倩如 Carol Huang — 个人主页</title>
-<meta name="description" content="黄倩如 Carol Huang：传播学与数字媒体研究背景，在义乌做出海生意，同时做 AI 产品。科研与产业经历是创业的背书。">
+<title>黄倩如 Qianru (Carol) Huang</title>
+<meta name="description" content="黄倩如 Qianru (Carol) Huang：传播学博士训练、计算机与 AI 硕士，义乌出海创业。科研、证书、实习与创业项目。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="bar">
-    <a class="brand" href="index.html"><b>黄倩如</b> · CAROL HUANG</a>
-    <nav>
-      <a class="on" href="index.html">个人主页</a>
-      <a href="research.html">科研项目</a>
-      <a href="ventures.html">创业项目</a>
-    </nav>
+    <a class="brand" href="index.html"><b>Qianru Huang</b> · 黄倩如</a>
+    <div class="right">
+      <nav>
+        <a class="on" href="index.html" data-i18n="nav.profile">个人主页</a>
+        <a href="research.html" data-i18n="nav.research">科研项目</a>
+        <a href="ventures.html" data-i18n="nav.ventures">创业项目</a>
+      </nav>
+      <button class="lang" id="lang">EN</button>
+    </div>
   </div>
 </header>
 
 <main class="page">
 
   <section class="hero">
-    <div class="kicker">Researcher · Operator · Founder</div>
-    <h1>研究数字传播，<br>在义乌做生意，<br>也<em>做 AI 产品</em>。</h1>
-    <p class="lede">
-      我是黄倩如（Carol Huang）。我的学术训练在传播学与数字媒体方向，
-      研究人如何在平台上表达、消费与连接；现在我把这套观察带进真实的生意——
-      <b>跨境供应链、出海增长，以及 AI 产品</b>。
+    <div class="kicker" data-i18n="hero.kicker">Researcher · Operator · Founder</div>
+    <h1 data-i18n="hero.h1">从传播学研究，<br>走到义乌，<br>做<em>出海生意与 AI 产品</em>。</h1>
+    <p class="lede" data-i18n="hero.lede">
+      我是黄倩如（Qianru / Carol Huang）。传播学博士训练出身，同时在读计算机与人工智能硕士。
+      现在在义乌做跨境供应链与品牌，也做面向真实经营场景的 AI 产品。
+      <b>科研和过去的经历，是我做生意的底子，不是两套人生。</b>
     </p>
+    <div class="actions">
+      <a class="btn fill" href="papers/CV-Qianru-Huang-2025.pdf" target="_blank" rel="noopener" data-i18n="btn.cv">下载简历 PDF</a>
+      <a class="btn" href="research.html" data-i18n="btn.research">看科研与论文</a>
+      <a class="btn" href="ventures.html" data-i18n="btn.ventures">看创业项目</a>
+    </div>
   </section>
 
-  <section class="lines">
-    <a class="line-card" href="index.html">
-      <div class="idx">01 / PROFILE</div>
-      <h3>个人主页</h3>
-      <p>我是谁、做过什么，以及为什么科研经历会成为我做生意的底子。</p>
-      <span class="go">当前页面</span>
-    </a>
-    <a class="line-card" href="research.html">
-      <div class="idx">02 / RESEARCH</div>
-      <h3>科研项目</h3>
-      <p>网络模因、直播电商与跨文化消费：问题、方法，以及在研的写作。</p>
-      <span class="go">查看研究方向 →</span>
-    </a>
-    <a class="line-card" href="ventures.html">
-      <div class="idx">03 / VENTURES</div>
-      <h3>创业项目</h3>
-      <p>Marguerite &amp; Asbury、CloudSail、成行，以及支付基础设施的探索。</p>
-      <span class="go">查看项目 →</span>
-    </a>
+  <section class="facts">
+    <div class="fact"><b data-i18n="fact1b">浙江大学</b><span data-i18n="fact1s">广播电视学学士 · 传播学硕士（专业第一）</span></div>
+    <div class="fact"><b data-i18n="fact2b">ASU 计算机与 AI</b><span data-i18n="fact2s">计算机科学与人工智能创新工程硕士</span></div>
+    <div class="fact"><b data-i18n="fact3b">义乌 · 出海</b><span data-i18n="fact3s">供应链、品牌与跨境增长</span></div>
+    <div class="fact"><b data-i18n="fact4b">北美仓配</b><span data-i18n="fact4s">仓储、展厅与直播资源</span></div>
   </section>
 
   <section class="block">
-    <div class="sec-head"><div class="no">ABOUT</div><h2>两条线，一件事</h2></div>
+    <div class="sec-head">
+      <div class="left"><div class="no">ABOUT</div><h2 data-i18n="about.h2">我在研究什么，也在做什么</h2></div>
+    </div>
     <div class="body-copy">
-      <p>
-        我关心的是同一个问题：<b>人为什么会在某个平台上，做出某种选择。</b>
-        在学术里，这个问题叫文化生产、平台机制或消费动机；在生意里，
-        它叫选品、内容、流量和复购。
+      <p data-i18n="about.p1">
+        我的研究关心人如何在平台上表达、被看见、做出选择：网络模因、直播电商、跨文化消费。
+        这些题目看起来离生意很远，其实每天都在义乌的工厂、直播间和店铺后台发生。
       </p>
-      <p>
-        所以我没有把「科研」和「创业」当成两个身份。
-        研究训练给了我判断问题的方法，产业现场给了我验证判断的数据。
-        前者让我不容易被热闹的说法带走，后者让我知道账本到底怎么算。
+      <p data-i18n="about.p2">
+        所以我把两边接起来了：用研究的方法判断问题，用生意的结果验证判断。
+        做供应链时不凭感觉压货，做增长时不靠一次爆单下结论，做 AI 产品时先问它解决了谁的真实麻烦。
       </p>
     </div>
   </section>
 
   <section class="block">
-    <div class="sec-head"><div class="no">PATH</div><h2>经历</h2></div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="when">学术训练</div>
-        <h4>传播学与数字媒体研究</h4>
-        <p>关注网络模因、平台文化与消费行为，接受的是提出问题、拆解概念、用证据说话的训练。</p>
+    <div class="sec-head">
+      <div class="left"><div class="no">EDUCATION</div><h2 data-i18n="edu.h2">教育背景</h2></div>
+      <a class="more" href="papers/CV-Qianru-Huang-2025.pdf" target="_blank" rel="noopener" data-i18n="edu.more">完整简历 →</a>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="when">2022 – 2025</div>
+        <div>
+          <h4 data-i18n="e1t">美国大西洋国际大学 · 社会科学学院</h4>
+          <div class="sub" data-i18n="e1s">哲学博士（传播学）· 檀香山，美国</div>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="when">田野与产业观察</div>
-        <h4>把研究问题带进工厂、直播间和跨境店铺</h4>
-        <p>在义乌与产业带里看真实的供应链、内容生产和交易，把纸面上的假设换成可核对的观察。</p>
+      <div class="row">
+        <div class="when">2025 – 至今</div>
+        <div>
+          <h4 data-i18n="e2t">西班牙马德里欧洲大学 · 社会科学与传播学院</h4>
+          <div class="sub" data-i18n="e2s">工商管理硕士（MBA）· 马德里，西班牙</div>
+        </div>
       </div>
-      <div class="tl-item">
-        <div class="when">创业</div>
-        <h4>跨境供应链、出海增长与 AI 产品</h4>
-        <p>做源头直供与品牌、做跨境店铺的诊断与托管，也做面向真实场景的 AI 产品。</p>
+      <div class="row">
+        <div class="when">2024 – 至今</div>
+        <div>
+          <h4 data-i18n="e3t">亚利桑那州立大学 · 艾拉·富尔顿工程学院</h4>
+          <div class="sub" data-i18n="e3s">计算机科学与人工智能创新工程硕士 · 菲尼克斯，美国</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2020 – 2023</div>
+        <div>
+          <h4 data-i18n="e4t">浙江大学 · 传媒与国际文化学院</h4>
+          <div class="sub" data-i18n="e4s">传播学哲学硕士 · 专业排名 1/4</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2016 – 2020</div>
+        <div>
+          <h4 data-i18n="e5t">浙江大学 · 传媒与国际文化学院</h4>
+          <div class="sub" data-i18n="e5s">广播电视学 文学学士 · 专业排名 1/69</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2018 · 2020 – 2022</div>
+        <div>
+          <h4 data-i18n="e6t">海外交流与暑期学校</h4>
+          <div class="sub" data-i18n="e6s">俄亥俄州立大学交流学生；浙江大学 &amp; 哈佛设计研究生院「社交媒体与建成环境」；UC Davis / OSU「媒体与传播」；UW-Madison &amp; 宾大「传播理论与方法」</div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="block">
-    <div class="sec-head"><div class="no">WHY IT MATTERS</div><h2>科研与经历，如何为创业背书</h2></div>
-    <div class="backing">
-      <div>
-        <h4>判断力，而不是跟风</h4>
-        <p>研究训练要求先定义问题、再找证据。面对一个新平台、新玩法，我会先问它解决了谁的什么需求，而不是先追风口。</p>
+    <div class="sec-head">
+      <div class="left"><div class="no">EXPERIENCE</div><h2 data-i18n="exp.h2">实习与工作经历</h2></div>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div class="when">2019.09 – 2020.05</div>
+        <div>
+          <h4 data-i18n="x1t">CHAPING 互联网媒体公司 · 纪录片执行导演</h4>
+          <div class="sub" data-i18n="x1s">杭州 · 互联网系列纪录片《正在连接》</div>
+          <p data-i18n="x1p">
+            研究外卖骑手、直播、网约车、电商与网络暴力五个选题，在四座城市筛选并联系 30 多位受访者，
+            参与多集拍摄与后期。纪录片在澎湃新闻「麻瓜放送」上线，全网播放超过 100 万。
+          </p>
+          <p><a href="https://www.thepaper.cn/newsDetail_forward_99013" target="_blank" rel="noopener" data-i18n="x1link">观看纪录片《正在连接》（澎湃新闻）→</a></p>
+        </div>
       </div>
-      <div>
-        <h4>对真实商家的理解</h4>
-        <p>长期观察平台上的草根生产者与中小商家，让我知道他们的语言、顾虑和真实决策方式，而不是只看报表。</p>
+      <div class="row">
+        <div class="when">2023.03 – 至今</div>
+        <div>
+          <h4 data-i18n="x2t">Toastmasters 国际演讲俱乐部 · 义乌</h4>
+          <div class="sub" data-i18n="x2s">会长 / 区域总监（Fortune Presidents · Area Director）</div>
+          <p data-i18n="x2p">组织并主持 12 场每周演讲活动，策划 12 个主题场次并联合主持，负责场地、嘉宾与流程。</p>
+        </div>
       </div>
-      <div>
-        <h4>把复杂问题讲清楚</h4>
-        <p>写作与论证的训练，让我能把模糊的经营问题拆成可执行的步骤，也能把方案讲到合作方听得懂。</p>
+      <div class="row">
+        <div class="when">2019.07 – 2019.09</div>
+        <div>
+          <h4 data-i18n="x3t">浙江省广播电视局 · 影视审查助理</h4>
+          <div class="sub" data-i18n="x3s">杭州</div>
+          <p data-i18n="x3p">汇总专家意见，完成 6 部电视剧与 8 部动画片的 11 份审查报告。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2023 秋</div>
+        <div>
+          <h4 data-i18n="x4t">德州农工大学 · 公共演讲课程助教</h4>
+          <div class="sub" data-i18n="x4s">传播与新闻学院 · College Station</div>
+          <p data-i18n="x4p">协助组织课堂讨论、点评演讲作业与课程材料准备。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2020.09 – 2021.03</div>
+        <div>
+          <h4 data-i18n="x5t">浙江大学 · 研究助理</h4>
+          <div class="sub" data-i18n="x5s">数字素养与跨学科研究（中英比较）</div>
+          <p data-i18n="x5p">协助设计并对 20 多位社科研究者进行半结构化访谈，参与文献综述、受访者筛选与稿件校对。</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="when">2024.04 – 至今</div>
+        <div>
+          <h4 data-i18n="x6t">KU Leuven · 合作研究</h4>
+          <div class="sub" data-i18n="x6s">GPT 赋能的 Reddit 社区：用户情感与社区规范</div>
+          <p data-i18n="x6p">用情感分析与主题编码研究用户对 GPT 交互的感知，以及社区规范、审核与内容策展对满意度的影响。</p>
+        </div>
       </div>
     </div>
-    <div class="note">
-      这一页只陈述可核对的经历与研究方向；具体学历、发表与时间以简历为准。
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <div class="left"><div class="no">CREDENTIALS</div><h2 data-i18n="cert.h2">证书与技能</h2></div>
+    </div>
+    <div class="tags">
+      <span data-i18n="c1">C++ 程序设计（北京大学 · Coursera）</span>
+      <span data-i18n="c2">IRB 社会与行为研究课程（CITI Program）</span>
+      <span data-i18n="c3">数据科学家工具箱（约翰霍普金斯大学 · Coursera）</span>
+      <span data-i18n="c4">高中心理健康教育教师资格（NCTE，2024）</span>
+      <span data-i18n="c5">心理咨询师证书（中国科学院，2021）</span>
+      <span data-i18n="c6">语言的奇迹：语言学导论（莱顿大学 · Coursera，2019）</span>
+    </div>
+    <div class="body-copy" style="margin-top:28px">
+      <p data-i18n="skill1"><b>工具：</b>Python、R、SPSS、NVivo、C++、Adobe 创意套件</p>
+      <p data-i18n="skill2"><b>语言：</b>英语（TOEFL 108，GRE V166 / Q169 / AW4.0）、粤语、日语、俄语（B2）</p>
+      <p data-i18n="skill3"><b>研究兴趣：</b>流行文化、公共演讲、媒介社会学、大众传播、媒介心理、计算社会科学</p>
+    </div>
+    <div class="note" data-i18n="cert.note">
+      IRB 证书可在 CITI Program 官网验证；简历 PDF 中附有验证编号。
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <div class="left"><div class="no">RESEARCH</div><h2 data-i18n="pub.h2">论文与研究</h2></div>
+      <a class="more" href="research.html" data-i18n="pub.more">全部论文与项目 →</a>
+    </div>
+    <div class="pub">
+      <div>
+        <div class="t" data-i18n="p1t">Identity Construction, Social Capital, and Digital Mobilization — “Sixology” Parody under the Internet Meme Theory</div>
+        <div class="meta" data-i18n="p1m">单作者 · 英文 · 网络模因与亚文化研究</div>
+      </div>
+      <div class="side">
+        <span class="status" data-i18n="p1s">工作论文</span><br>
+        <a class="dl" href="papers/Liu-Xue-Meme-Theory-Qianru-Huang.pdf" target="_blank" rel="noopener" data-i18n="dl.pdf">下载 PDF</a>
+      </div>
+    </div>
+    <div class="pub">
+      <div>
+        <div class="t" data-i18n="p2t">Mediated Companionship Based on Home Cameras: From Emotional Compensation for Mobile Youths to Family Construction</div>
+        <div class="meta" data-i18n="p2m">单作者 · 2024 · 家庭摄像头与情感补偿</div>
+      </div>
+      <div class="side"><span class="status" data-i18n="p2s">即将发表</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head">
+      <div class="left"><div class="no">VENTURES</div><h2 data-i18n="v.h2">创业</h2></div>
+      <a class="more" href="ventures.html" data-i18n="v.more">完整项目与商业模式 →</a>
+    </div>
+    <div class="body-copy">
+      <p data-i18n="v.p">
+        Marguerite &amp; Asbury 以义乌供应链为起点，在北美做仓储、展厅与直播资源，
+        并把这套能力做成 SellerPilot OS——一个把选品、履约和私域流量放进同一套账本的利润操作系统。
+        此外还有 CloudSail 出海增长服务、成行 AI 见面服务，以及 x402 支付防重放的工程演示。
+      </p>
+    </div>
+    <div class="stats">
+      <div><b>90+</b><span data-i18n="st1">在运营的电商店铺</span></div>
+      <div><b>3,700+</b><span data-i18n="st2">义乌合作商户</span></div>
+      <div><b>1,000+</b><span data-i18n="st3">签约内容创作者</span></div>
     </div>
   </section>
 
@@ -115,11 +243,11 @@
     <div class="contact">
       <div>
         <div class="kicker">CONTACT</div>
-        <div class="big" style="margin-top:12px">想聊出海、AI 产品，<br>或者合作，欢迎来信。</div>
+        <div class="big" style="margin-top:12px" data-i18n="ct.big">想聊科研、出海，<br>或者合作，欢迎来信。</div>
       </div>
       <div>
         <a class="mail" href="mailto:sinyu1998@gmail.com">sinyu1998@gmail.com</a>
-        <div style="font-size:13px;color:var(--muted);margin-top:10px">义乌 · 凤凰城</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:10px">义乌 · 菲尼克斯</div>
       </div>
     </div>
   </section>
@@ -128,10 +256,11 @@
 
 <footer>
   <div class="inner">
-    <span>© 2026 黄倩如 Carol Huang</span>
-    <span>个人主页 · 科研项目 · 创业项目</span>
+    <span>© 2026 Qianru (Carol) Huang · 黄倩如</span>
+    <span data-i18n="ft.right">个人主页 · 科研项目 · 创业项目</span>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
 </body>
 </html>
