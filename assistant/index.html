@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生意小助手 — 给你的生意，做一个能收询盘的网站</title>
+<meta name="description" content="Marguerite & Asbury 生意小助手：填写资料，自动生成品牌官网，托管在你的子域名下，询盘直达主站与 AllyNext 工作台。">
+<style>
+  :root{
+    --paper:#f7f4ee;--paper-2:#fffdf9;--ink:#182019;--muted:#687066;
+    --line:#e2ddd2;--green:#1f5c46;--green-2:#2c7a5d;--green-soft:#e8f1ec;
+    --gold:#a9814f;--radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);line-height:1.75;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .serif{font-family:Georgia,"Times New Roman","Songti SC","STSong",serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.93);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:26px;padding:14px 26px;max-width:1080px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.18em}
+  .logo i{width:24px;height:24px;border-radius:7px;background:var(--green);display:grid;place-items:center;
+    color:#fff;font-size:13px;font-style:normal}
+  .logo b{font-weight:600}
+  .nav .links{display:flex;gap:22px;font-size:13px;color:var(--muted);margin-left:auto}
+  .nav .links a:hover{color:var(--ink)}
+  .nav .main{margin-left:10px;border:1px solid var(--ink);padding:7px 14px;font-size:12.5px;border-radius:99px}
+  .nav .main:hover{background:var(--ink);color:var(--paper)}
+
+  .hero{padding:82px 0 66px}
+  .kicker{font-size:11px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+  h1{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:52px;line-height:1.28;margin:18px 0 0}
+  h1 em{font-style:normal;color:var(--green)}
+  .lede{margin-top:22px;max-width:640px;font-size:16.5px;color:var(--muted)}
+  .lede b{color:var(--ink);font-weight:500}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-block;padding:11px 22px;border-radius:99px;font-size:13.5px;border:1px solid var(--ink)}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green-2)}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .hint{font-size:12px;color:var(--muted);margin-top:12px}
+
+  .url-demo{margin-top:34px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;display:flex;align-items:center;gap:12px;max-width:560px;font-size:13px}
+  .url-demo i{width:9px;height:9px;border-radius:50%;background:var(--green-2);flex:none}
+  .url-demo code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--green);background:var(--green-soft);
+    padding:3px 8px;border-radius:5px}
+  .url-demo span{margin-left:auto;color:var(--muted);font-size:11.5px}
+
+  section.block{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}
+  .sec-head .no{font-size:11px;letter-spacing:.24em;color:var(--gold)}
+  h2{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:31px;line-height:1.35}
+  .sub{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:660px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .step{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
+  .step .n{font-family:Georgia,serif;font-size:26px;color:var(--gold);line-height:1}
+  .step h3{font-size:16px;margin:12px 0 6px}
+  .step p{font-size:13.4px;color:var(--muted)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{font-size:15.5px;margin-bottom:6px}
+  .card p{font-size:13.2px;color:var(--muted)}
+  .card .tag{display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:99px;margin-bottom:10px}
+
+  .flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center;gap:8px;margin-top:10px}
+  .node{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}
+  .node b{display:block;font-size:14.5px}
+  .node span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  .node.strong{background:var(--green);border-color:var(--green);color:#fff}
+  .node.strong span{color:rgba(255,255,255,.72)}
+  .arrow{text-align:center;color:var(--gold);font-size:18px}
+  .flow-note{font-size:12.5px;color:var(--muted);margin-top:16px}
+
+  .agents{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .agent{display:flex;gap:12px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:12px;padding:18px}
+  .agent .ic{width:32px;height:32px;border-radius:9px;background:var(--green-soft);color:var(--green);
+    display:grid;place-items:center;font-size:14px;flex:none}
+  .agent b{display:block;font-size:14px}
+  .agent p{font-size:12.6px;color:var(--muted);margin-top:3px}
+
+  .price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .plan{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
+  .plan.hl{border-color:var(--green);box-shadow:0 8px 30px rgba(31,92,70,.08)}
+  .plan .name{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .plan .amt{font-family:Georgia,serif;font-size:30px;margin:10px 0 2px}
+  .plan .amt small{font-size:12px;color:var(--muted);font-family:inherit}
+  .plan ul{list-style:none;margin-top:14px;font-size:12.8px;color:#3e463e}
+  .plan li{padding:5px 0 5px 16px;position:relative}
+  .plan li::before{content:"·";position:absolute;left:3px;color:var(--green)}
+
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold)}
+  details[open] summary::after{content:"–"}
+  details p{font-size:13.4px;color:var(--muted);margin-top:10px;max-width:720px}
+
+  .final{background:var(--green);color:#fff;border-radius:18px;padding:44px 40px;margin:20px 0 0;
+    display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .final h2{color:#fff;font-size:28px}
+  .final p{font-size:13.5px;color:rgba(255,255,255,.75);margin-top:8px}
+  .final .btn{background:#fff;border-color:#fff;color:var(--green)}
+
+  footer{border-top:1px solid var(--line);padding:34px 26px 50px;margin-top:60px}
+  footer .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;
+    justify-content:space-between;font-size:12px;color:var(--muted)}
+
+  @media(max-width:860px){
+    h1{font-size:36px}
+    .steps,.cards,.price{grid-template-columns:1fr}
+    .agents{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr;gap:6px}
+    .arrow{transform:rotate(90deg)}
+    .nav .links{display:none}
+    .hero{padding:56px 0 46px}
+    section.block{padding:50px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><i>生</i><b>生意小助手</b></div>
+    <div class="links">
+      <a href="#how">怎么用</a>
+      <a href="#what">你会得到</a>
+      <a href="#arch">架构</a>
+      <a href="#price">价格</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <a class="main" href="https://sinyu1998-eng.github.io/burger-shop/mna/index.html">M&amp;A 主站 ↗</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker">MARGUERITE &amp; ASBURY · 生意小助手</div>
+      <h1>给你的生意，<br>做一个<em>能收询盘的网站</em>。</h1>
+      <p class="lede">
+        不用等设计、不用学建站。把产品、工厂、目标市场填进去，
+        生意小助手会生成一个可以直接发客户的品牌官网，
+        挂在 <b>你的名字.margueriteasbury.com</b> 下，询盘自动回到主站和工作台。
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:sinyu1998@gmail.com?subject=申请生意小助手试用">申请试用</a>
+        <a class="btn" href="#how">看看怎么生成</a>
+      </div>
+      <div class="url-demo">
+        <i></i>
+        <code>cloudcell.margueriteasbury.com</code>
+        <span>示例站点</span>
+      </div>
+      <p class="hint">每个商家一个独立子域；也可以之后绑定自己的域名。</p>
+    </section>
+
+    <section class="block" id="how">
+      <div class="sec-head"><div class="no">HOW IT WORKS</div><h2>三步，从资料到上线</h2></div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>填一份生意资料</h3>
+          <p>主营产品、工厂或货源、起订量、目标国家、联系方式。有现成的产品图就直接上传。</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>生成品牌站</h3>
+          <p>首页、产品目录、关于我们、询盘表单、中英双语一次生成，排版可以直接用。</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>拿到你的子域</h3>
+          <p>例如 <code>cloudcell.margueriteasbury.com</code>，审核后上线；之后可绑定自有域名。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="what">
+      <div class="sec-head"><div class="no">WHAT YOU GET</div><h2>不是一个模板页，是一套能用的前台</h2></div>
+      <div class="cards">
+        <div class="card">
+          <span class="tag">Front</span>
+          <h3>品牌首页与产品目录</h3>
+          <p>按品类、材质、起订量组织产品；每个产品有独立详情页与询价按钮。</p>
+        </div>
+        <div class="card">
+          <span class="tag">Inquiry</span>
+          <h3>询盘直达，不漏客户</h3>
+          <p>表单提交后进入主站询盘池，同时通知你和业务员，不需要再靠微信截图转达。</p>
+        </div>
+        <div class="card">
+          <span class="tag">Global</span>
+          <h3>中英双语，按市场切换</h3>
+          <p>面向北美、欧洲、中东的客户可以直接读；单位、货币、交期表述保持一致。</p>
+        </div>
+        <div class="card">
+          <span class="tag">SEO</span>
+          <h3>基础搜索优化</h3>
+          <p>标题、描述、结构化产品信息自动生成，子站权重最终汇入主站。</p>
+        </div>
+        <div class="card">
+          <span class="tag">Data</span>
+          <h3>访客与询盘数据</h3>
+          <p>哪个产品被看得最多、哪个国家询盘最多，回到 AllyNext 工作台统一看。</p>
+        </div>
+        <div class="card">
+          <span class="tag">Trust</span>
+          <h3>主站背书</h3>
+          <p>页脚与导航都指向 Marguerite &amp; Asbury 主站，小站借主站的信用，不做孤岛。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="arch">
+      <div class="sec-head"><div class="no">ARCHITECTURE</div><h2>子站获客，主站承接，系统交付</h2></div>
+      <div class="flow">
+        <div class="node"><b>商家子站</b><span>xxx.margueriteasbury.com</span></div>
+        <div class="arrow">→</div>
+        <div class="node strong"><b>M&amp;A 主站</b><span>品牌、案例、询盘池</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><b>AllyNext 工作台</b><span>报价、履约、客户</span></div>
+      </div>
+      <p class="flow-note">
+        子站负责被看见，主站负责被信任，AllyNext 负责把询盘变成订单。
+        三层共用一套品牌与数据口径。
+      </p>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><div class="no">AGENTS</div><h2>几个 Agent，替你把重复的事做掉</h2>
+        <div class="sub" style="margin-left:auto">由 AllyNext 驱动</div>
+      </div>
+      <div class="agents">
+        <div class="agent"><div class="ic">建</div><div><b>建站 Agent</b><p>根据资料生成页面结构、文案与产品分类。</p></div></div>
+        <div class="agent"><div class="ic">文</div><div><b>内容 Agent</b><p>把工厂语言改写成海外客户看得懂的产品描述。</p></div></div>
+        <div class="agent"><div class="ic">询</div><div><b>询盘 Agent</b><p>识别询盘意图、补齐关键信息、分配给对应业务员。</p></div></div>
+        <div class="agent"><div class="ic">价</div><div><b>报价 Agent</b><p>按成本账本给出底价与建议价，超出权限必须人工批准。</p></div></div>
+        <div class="agent"><div class="ic">履</div><div><b>履约 Agent</b><p>跟进生产、验货、订舱与出运节点，异常自动提醒。</p></div></div>
+        <div class="agent"><div class="ic">客</div><div><b>客户 Agent</b><p>记录每次沟通，提示谁该跟进、下次该说什么。</p></div></div>
+      </div>
+    </section>
+
+    <section class="block" id="price">
+      <div class="sec-head"><div class="no">PRICING</div><h2>先能用，再谈升级</h2></div>
+      <div class="price">
+        <div class="plan">
+          <div class="name">试用</div>
+          <div class="amt">¥0<small> / 14 天</small></div>
+          <ul>
+            <li>1 个子域站点</li>
+            <li>产品上限 20 个</li>
+            <li>询盘直达邮箱</li>
+          </ul>
+        </div>
+        <div class="plan hl">
+          <div class="name">建站</div>
+          <div class="amt">¥1,999<small> 起 / 一次</small></div>
+          <ul>
+            <li>独立子域 + 中英双语</li>
+            <li>产品不限，含基础 SEO</li>
+            <li>可绑定自有域名</li>
+            <li>一次人工润色</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="name">托管</div>
+          <div class="amt">¥299<small> / 月起</small></div>
+          <ul>
+            <li>站点维护与内容更新</li>
+            <li>询盘汇总与月度报告</li>
+            <li>对接 AllyNext 工作台</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hint">以上为建议价格，正式发布前可能调整；首批商家按合作价执行。</p>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="sec-head"><div class="no">FAQ</div><h2>你可能想问</h2></div>
+      <details open>
+        <summary>子域名是我的，还是你们的？</summary>
+        <p>子域挂在 margueriteasbury.com 下，由主站统一维护；你也可以随时绑定自己的域名，子站内容不变。</p>
+      </details>
+      <details>
+        <summary>生成出来的网站会不会千篇一律？</summary>
+        <p>版式统一保证质量，但产品结构、文案语气、主色和图片按你的资料调整。先保证能上线收询盘，再谈个性化。</p>
+      </details>
+      <details>
+        <summary>询盘归谁？</summary>
+        <p>归商家自己。主站只做汇总和通知，不抢客户；使用 AllyNext 托管服务时，才由我们协助跟进。</p>
+      </details>
+      <details>
+        <summary>和 SellerPilot OS 是什么关系？</summary>
+        <p>生意小助手负责“被看见”，SellerPilot OS 负责报价、履约和利润，属于 AllyNext 系统里的不同模块，共用同一套客户与订单数据。</p>
+      </details>
+    </section>
+
+    <div class="final">
+      <div>
+        <h2>先把网站做出来，再谈增长。</h2>
+        <p>发一封邮件，告诉我们你做什么生意、想卖给哪个国家。</p>
+      </div>
+      <a class="btn" href="mailto:sinyu1998@gmail.com?subject=申请生意小助手试用&body=公司/产品：%0A目标市场：%0A现有网站（如有）：%0A联系方式：">申请试用 →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>© 2026 生意小助手 · Marguerite &amp; Asbury</span>
+    <span>由 AllyNext 提供系统与 Agent 能力</span>
+  </div>
+</footer>
+
+</body>
+</html>
